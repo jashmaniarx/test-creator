@@ -1,0 +1,373 @@
+ <!DOCTYPE html><html lang="en"><head>
+        <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Jash Maniar">
+<link rel="icon" type="image/png" href="favicon192.png" sizes="192x192">
+<link rel="stylesheet" href="main.css">
+<script src="questionBank.js"></script>
+<script src="differentiator.js"></script>
+<script src="utilities.js"></script>
+<script src="objectMaths.js"></script>        <script id="MathJax-script" async="" src="tex-mml-chtml.js"></script>
+        <meta name="description" content="Test Maker - Create mini-tests on specific topics with a click of a button. Perfect for low-stakes quizzes. Prints out nicely too.">
+        <title>Test Maker</title>
+        <style>
+        </style>
+    </head>
+    <body>
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-JYHV7BKFZS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-JYHV7BKFZS');
+</script>        <section id="controls" class="controls border">
+
+            <div class="middleMenu">
+                <h1>GCSE Test Creator</h1>
+                <user>By Jash Maniar</user><br><br><br>
+
+                <div id="testButtons">
+                    <div>
+                        <input type="button" value="Show Menu" onclick="showMenu()">
+                        <input type="button" value="Print Test" onclick="window.print()">
+                        <button onclick="navigator.clipboard.writeText(window.location.href);">Copy URL</button>
+                    </div>
+                    <div>
+                        <button onclick="createTest()">New Questions</button>
+                        <button type="button" onclick="showAnswers()">Show Answers</button>
+                    </div>
+                </div>
+                <div id="menuButtons">
+                    <div>
+                        <label for="totalSelect">Questions:</label>
+                        <input oninput="topicToUrl()" type="number" id="totalQuestionsSelect" value="16" min="1" max="100" step="1">
+                        <label for="columnSelect">Columns:</label>
+                        <input id="columnSelect" oninput="topicToUrl(); showQuestions()" min="3" max="8" value="4" type="number">
+                        <label for="headerSelect">Headers:</label>
+                        <input type="checkbox" id="headerSelect">
+                    </div>
+                    <div>
+                        <input class="buttons" value="Clear All" type="button" onclick="checkBoxes(false, false);">
+                        <input type="button" value="Random Topics" onclick="randomTopics()">
+                        <label>Topics Chosen: <span id="topicCount">0</span></label>
+                        <input type="button" value="Create Test" onclick="createTest()">
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            <div>
+                    <label for="minSelect">Difficulty:</label>
+                    <input oninput="topicToUrl()" type="number" id="minSelect" value="2" min="0" max="10">
+                    <label for="maxSelect">to</label>
+                    <input oninput="topicToUrl()" type="number" id="maxSelect" value="5" min="0" max="10">
+                </div>
+            </div>
+            <div>
+                <div>
+                    <label for="fontSize">Font Size:</label>
+                    <input id="fontSize" oninput="topicToUrl(); showQuestions()" value="18" min="8" max="48" type="number">
+                </div>
+                <div>
+                    <label for="workSize">Spacing:</label>
+                    <input id="workSize" oninput="topicToUrl(); showQuestions()" value="6" min="0" max="25" type="number">
+                </div>
+            </div>
+        </section>
+        <section>
+            <div id="menu" class="menu border">
+                <div class="filter">
+                    <label for="topicSearch">Search:</label>
+                    <input type="search" placeholder="Keyword" oninput="filter(this.value)">
+                </div>
+                <script> var label = []</script><div class="topic"><h2>Number</h2><ul><li id="list161" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="161" id="161"><label id="l161" for="161">Arithmetic: Adding decimals</label></li><script>label.push(161)</script><li id="list1" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="1" id="1"><label id="l1" for="1">Arithmetic: Adding whole numbers</label></li><script>label.push(1)</script><li id="list164" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="164" id="164"><label id="l164" for="164">Arithmetic: Dividing decimals</label></li><script>label.push(164)</script><li id="list4" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="4" id="4"><label id="l4" for="4">Arithmetic: Dividing whole numbers</label></li><script>label.push(4)</script><li id="list163" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="163" id="163"><label id="l163" for="163">Arithmetic: Multiplying decimals</label></li><script>label.push(163)</script><li id="list3" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="3" id="3"><label id="l3" for="3">Arithmetic: Multiplying whole numbers</label></li><script>label.push(3)</script><li id="list162" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="162" id="162"><label id="l162" for="162">Arithmetic: Subtracting decimals</label></li><script>label.push(162)</script><li id="list2" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="2" id="2"><label id="l2" for="2">Arithmetic: Subtracting whole numbers</label></li><script>label.push(2)</script><li id="list165" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="165" id="165"><label id="l165" for="165">Arithmetic: The four operations with decimals</label></li><script>label.push(165)</script><li id="list23" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="23" id="23"><label id="l23" for="23">Arithmetic: The four operations with whole numbers</label></li><script>label.push(23)</script><li id="list122" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="122" id="122"><label id="l122" for="122">Bounds: Error Intervals</label></li><script>label.push(122)</script><li id="list60" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="60" id="60"><label id="l60" for="60">Differences</label></li><script>label.push(60)</script><li id="list166" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="166" id="166"><label id="l166" for="166">Directed number: Addition and subtraction with negatives</label></li><script>label.push(166)</script><li id="list98" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="98" id="98"><label id="l98" for="98">Directed number: Addition with negatives</label></li><script>label.push(98)</script><li id="list146" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="146" id="146"><label id="l146" for="146">Directed number: Calculating across zero</label></li><script>label.push(146)</script><li id="list101" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="101" id="101"><label id="l101" for="101">Directed number: Division with negatives</label></li><script>label.push(101)</script><li id="list10" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="10" id="10"><label id="l10" for="10">Directed number: Mixed operations with negatives</label></li><script>label.push(10)</script><li id="list100" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="100" id="100"><label id="l100" for="100">Directed number: Multiplication with negatives</label></li><script>label.push(100)</script><li id="list61" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="61" id="61"><label id="l61" for="61">Directed number: Negative temperatures</label></li><script>label.push(61)</script><li id="list138" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="138" id="138"><label id="l138" for="138">Directed number: Rewriting as a sum</label></li><script>label.push(138)</script><li id="list99" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="99" id="99"><label id="l99" for="99">Directed number: Subtraction with negatives</label></li><script>label.push(99)</script><li id="list6" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="6" id="6"><label id="l6" for="6">Doubling</label></li><script>label.push(6)</script><li id="list15" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="15" id="15"><label id="l15" for="15">Factors</label></li><script>label.push(15)</script><li id="list79" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="79" id="79"><label id="l79" for="79">FDP: Converting from decimals</label></li><script>label.push(79)</script><li id="list80" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="80" id="80"><label id="l80" for="80">FDP: Converting from fractions</label></li><script>label.push(80)</script><li id="list81" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="81" id="81"><label id="l81" for="81">FDP: Converting from percentages</label></li><script>label.push(81)</script><li id="list127" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="127" id="127"><label id="l127" for="127">FDP: Converting recurring decimals to fractions</label></li><script>label.push(127)</script><li id="list106" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="106" id="106"><label id="l106" for="106">FDP: Using decimals to find fractions</label></li><script>label.push(106)</script><li id="list155" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="155" id="155"><label id="l155" for="155">Fractions: Adding mixed numbers</label></li><script>label.push(155)</script><li id="list31" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="31" id="31"><label id="l31" for="31">Fractions: Addition</label></li><script>label.push(31)</script><li id="list42" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="42" id="42"><label id="l42" for="42">Fractions: Converting improper to mixed</label></li><script>label.push(42)</script><li id="list111" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="111" id="111"><label id="l111" for="111">Fractions: Converting mixed to improper </label></li><script>label.push(111)</script><li id="list157" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="157" id="157"><label id="l157" for="157">Fractions: Dividing mixed numbers</label></li><script>label.push(157)</script><li id="list114" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="114" id="114"><label id="l114" for="114">Fractions: Division</label></li><script>label.push(114)</script><li id="list54" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="54" id="54"><label id="l54" for="54">Fractions: Four operations</label></li><script>label.push(54)</script><li id="list59" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="59" id="59"><label id="l59" for="59">Fractions: Increase and decrease</label></li><script>label.push(59)</script><li id="list116" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="116" id="116"><label id="l116" for="116">Fractions: Integers between improper fractions</label></li><script>label.push(116)</script><li id="list32" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="32" id="32"><label id="l32" for="32">Fractions: Multiplication</label></li><script>label.push(32)</script><li id="list156" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="156" id="156"><label id="l156" for="156">Fractions: Multiplying mixed numbers</label></li><script>label.push(156)</script><li id="list7" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="7" id="7"><label id="l7" for="7">Fractions: Of amounts</label></li><script>label.push(7)</script><li id="list77" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="77" id="77"><label id="l77" for="77">Fractions: Of one amount to another</label></li><script>label.push(77)</script><li id="list20" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="20" id="20"><label id="l20" for="20">Fractions: Simplifying</label></li><script>label.push(20)</script><li id="list159" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="159" id="159"><label id="l159" for="159">Fractions: Subtracting mixed numbers</label></li><script>label.push(159)</script><li id="list158" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="158" id="158"><label id="l158" for="158">Fractions: Subtraction</label></li><script>label.push(158)</script><li id="list5" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="5" id="5"><label id="l5" for="5">Halving</label></li><script>label.push(5)</script><li id="list89" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="89" id="89"><label id="l89" for="89">Indices: Division law</label></li><script>label.push(89)</script><li id="list91" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="91" id="91"><label id="l91" for="91">Indices: Mixed Laws</label></li><script>label.push(91)</script><li id="list88" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="88" id="88"><label id="l88" for="88">Indices: Multiplication law</label></li><script>label.push(88)</script><li id="list90" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="90" id="90"><label id="l90" for="90">Indices: Power law</label></li><script>label.push(90)</script><li id="list16" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="16" id="16"><label id="l16" for="16">Multiples</label></li><script>label.push(16)</script><li id="list119" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="119" id="119"><label id="l119" for="119">Number bonds: Adding close powers of ten</label></li><script>label.push(119)</script><li id="list105" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="105" id="105"><label id="l105" for="105">Order of Operations: Addition and Subtraction</label></li><script>label.push(105)</script><li id="list104" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="104" id="104"><label id="l104" for="104">Order of Operations: Multiplication and Division</label></li><script>label.push(104)</script><li id="list78" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="78" id="78"><label id="l78" for="78">Percentages: Of one amount to another</label></li><script>label.push(78)</script><li id="list11" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="11" id="11"><label id="l11" for="11">Place Value: Multiplying and dividing by powers of ten</label></li><script>label.push(11)</script><li id="list28" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="28" id="28"><label id="l28" for="28">Place Value: Ordering numbers</label></li><script>label.push(28)</script><li id="list112" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="112" id="112"><label id="l112" for="112">Place Value: Powers</label></li><script>label.push(112)</script><li id="list27" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="27" id="27"><label id="l27" for="27">Powers and roots</label></li><script>label.push(27)</script><li id="list130" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="130" id="130"><label id="l130" for="130">Prime Factors: Adding and subtracting surds</label></li><script>label.push(130)</script><li id="list160" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="160" id="160"><label id="l160" for="160">Prime Factors: Calculating the product of primes</label></li><script>label.push(160)</script><li id="list109" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="109" id="109"><label id="l109" for="109">Prime Factors: Consecutive integer product</label></li><script>label.push(109)</script><li id="list108" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="108" id="108"><label id="l108" for="108">Prime Factors: Expressing as a product</label></li><script>label.push(108)</script><li id="list169" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="169" id="169"><label id="l169" for="169">Prime Factors: Highest common factor (HCF) given decomposition</label></li><script>label.push(169)</script><li id="list17" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="17" id="17"><label id="l17" for="17">Prime Factors: Highest common factors (HCF)</label></li><script>label.push(17)</script><li id="list118" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="118" id="118"><label id="l118" for="118">Prime Factors: How many factors</label></li><script>label.push(118)</script><li id="list170" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="170" id="170"><label id="l170" for="170">Prime Factors: Lowest common multiple (LCM) given decomposition</label></li><script>label.push(170)</script><li id="list18" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="18" id="18"><label id="l18" for="18">Prime Factors: Lowest common multiples (LCM)</label></li><script>label.push(18)</script><li id="list110" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="110" id="110"><label id="l110" for="110">Prime Factors: Missing products</label></li><script>label.push(110)</script><li id="list128" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="128" id="128"><label id="l128" for="128">Prime Factors: Multiplying surds</label></li><script>label.push(128)</script><li id="list137" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="137" id="137"><label id="l137" for="137">Prime Factors: Rationalising the denominator of a fraction with a surd</label></li><script>label.push(137)</script><li id="list125" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="125" id="125"><label id="l125" for="125">Prime Factors: Recurring or terminating decimals</label></li><script>label.push(125)</script><li id="list129" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="129" id="129"><label id="l129" for="129">Prime Factors: Simplifying surds</label></li><script>label.push(129)</script><li id="list167" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="167" id="167"><label id="l167" for="167">Rounding to positive powers of ten</label></li><script>label.push(167)</script><li id="list9" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="9" id="9"><label id="l9" for="9">Rounding to significant figures</label></li><script>label.push(9)</script><li id="list168" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="168" id="168"><label id="l168" for="168">Rounding to whole numbers and decimal places</label></li><script>label.push(168)</script><li id="list40" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="40" id="40"><label id="l40" for="40">Standard Form: Addition</label></li><script>label.push(40)</script><li id="list102" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="102" id="102"><label id="l102" for="102">Standard Form: Converting from</label></li><script>label.push(102)</script><li id="list41" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="41" id="41"><label id="l41" for="41">Standard Form: Converting to</label></li><script>label.push(41)</script><li id="list76" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="76" id="76"><label id="l76" for="76">Standard Form: Division</label></li><script>label.push(76)</script><li id="list39" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="39" id="39"><label id="l39" for="39">Standard Form: Multiplication</label></li><script>label.push(39)</script><li id="list75" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="75" id="75"><label id="l75" for="75">Standard Form: Subtraction</label></li><script>label.push(75)</script></ul></div><div class="topic"><h2>Algebra</h2><ul><li id="list103" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="103" id="103"><label id="l103" for="103">Circles: Stating the equation</label></li><script>label.push(103)</script><li id="list141" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="141" id="141"><label id="l141" for="141">Cubic Graphs: Completing a table of values</label></li><script>label.push(141)</script><li id="list107" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="107" id="107"><label id="l107" for="107">Equations: If ... then ...</label></li><script>label.push(107)</script><li id="list44" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="44" id="44"><label id="l44" for="44">Equations: Mixed</label></li><script>label.push(44)</script><li id="list115" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="115" id="115"><label id="l115" for="115">Equations: Solving equations involving ratio</label></li><script>label.push(115)</script><li id="list121" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="121" id="121"><label id="l121" for="121">Equations: Solving linear simultaneous</label></li><script>label.push(121)</script><li id="list143" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="143" id="143"><label id="l143" for="143">Equations: Solving monic quadratics by factorising</label></li><script>label.push(143)</script><li id="list144" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="144" id="144"><label id="l144" for="144">Equations: Solving non-monic quadratics by factorising</label></li><script>label.push(144)</script><li id="list29" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="29" id="29"><label id="l29" for="29">Equations: Solving one-step equations</label></li><script>label.push(29)</script><li id="list38" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="38" id="38"><label id="l38" for="38">Equations: Solving two-step equations</label></li><script>label.push(38)</script><li id="list48" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="48" id="48"><label id="l48" for="48">Equations: Solving with brackets both sides</label></li><script>label.push(48)</script><li id="list46" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="46" id="46"><label id="l46" for="46">Equations: Solving with brackets one side</label></li><script>label.push(46)</script><li id="list43" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="43" id="43"><label id="l43" for="43">Equations: Solving with unknowns on both sides</label></li><script>label.push(43)</script><li id="list135" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="135" id="135"><label id="l135" for="135">Expressions: Algebraic division in one variable</label></li><script>label.push(135)</script><li id="list136" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="136" id="136"><label id="l136" for="136">Expressions: Algebraic division in two variables</label></li><script>label.push(136)</script><li id="list14" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="14" id="14"><label id="l14" for="14">Expressions: Collecting like terms</label></li><script>label.push(14)</script><li id="list84" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="84" id="84"><label id="l84" for="84">Expressions: Completing the square</label></li><script>label.push(84)</script><li id="list87" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="87" id="87"><label id="l87" for="87">Expressions: Expanding binomials to monic quadratics</label></li><script>label.push(87)</script><li id="list134" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="134" id="134"><label id="l134" for="134">Expressions: Expanding binomials to non-monic quadratics</label></li><script>label.push(134)</script><li id="list66" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="66" id="66"><label id="l66" for="66">Expressions: Expanding brackets and simplifying </label></li><script>label.push(66)</script><li id="list65" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="65" id="65"><label id="l65" for="65">Expressions: Expanding single brackets</label></li><script>label.push(65)</script><li id="list113" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="113" id="113"><label id="l113" for="113">Expressions: Factorising into single brackets</label></li><script>label.push(113)</script><li id="list86" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="86" id="86"><label id="l86" for="86">Expressions: Factorising monic quadratics</label></li><script>label.push(86)</script><li id="list133" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="133" id="133"><label id="l133" for="133">Expressions: Factorising non-monic quadratics</label></li><script>label.push(133)</script><li id="list64" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="64" id="64"><label id="l64" for="64">Expressions: Multiplying terms</label></li><script>label.push(64)</script><li id="list51" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="51" id="51"><label id="l51" for="51">Expressions: Substitution</label></li><script>label.push(51)</script><li id="list132" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="132" id="132"><label id="l132" for="132">Functions: Find an input given an output</label></li><script>label.push(132)</script><li id="list131" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="131" id="131"><label id="l131" for="131">Functions: Find an output given an input</label></li><script>label.push(131)</script><li id="list82" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="82" id="82"><label id="l82" for="82">Graphs: Gradient between two points on a line</label></li><script>label.push(82)</script><li id="list83" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="83" id="83"><label id="l83" for="83">Graphs: Midpoint between two points on a line</label></li><script>label.push(83)</script><li id="list68" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="68" id="68"><label id="l68" for="68">Inequalities: Solving 1 step</label></li><script>label.push(68)</script><li id="list69" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="69" id="69"><label id="l69" for="69">Inequalities: Solving 2 step</label></li><script>label.push(69)</script><li id="list70" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="70" id="70"><label id="l70" for="70">Inequalities: Solving unknowns on both sides</label></li><script>label.push(70)</script><li id="list126" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="126" id="126"><label id="l126" for="126">Linear Graphs: Completing a table of values</label></li><script>label.push(126)</script><li id="list30" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="30" id="30"><label id="l30" for="30">Number bonds: Addition and Subtraction</label></li><script>label.push(30)</script><li id="list140" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="140" id="140"><label id="l140" for="140">Quadratic Graphs: Completing a table of values</label></li><script>label.push(140)</script><li id="list85" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="85" id="85"><label id="l85" for="85">Quadratics: Find equation given turning point</label></li><script>label.push(85)</script><li id="list71" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="71" id="71"><label id="l71" for="71">Sequences: Fibonacci</label></li><script>label.push(71)</script><li id="list21" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="21" id="21"><label id="l21" for="21">Sequences: Finding a linear nth term rule</label></li><script>label.push(21)</script><li id="list73" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="73" id="73"><label id="l73" for="73">Sequences: Finding a quadratic nth term rule</label></li><script>label.push(73)</script><li id="list120" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="120" id="120"><label id="l120" for="120">Sequences: Finding a specific term</label></li><script>label.push(120)</script><li id="list47" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="47" id="47"><label id="l47" for="47">Sequences: Finding the next term</label></li><script>label.push(47)</script><li id="list22" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="22" id="22"><label id="l22" for="22">Sequences: Generating terms</label></li><script>label.push(22)</script><li id="list72" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="72" id="72"><label id="l72" for="72">Sequences: Geometric</label></li><script>label.push(72)</script></ul></div><div class="topic"><h2>Geometry and measures</h2><ul><li id="list142" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="142" id="142"><label id="l142" for="142">Circles: Area</label></li><script>label.push(142)</script><li id="list145" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="145" id="145"><label id="l145" for="145">Circles: Circumference</label></li><script>label.push(145)</script><li id="list74" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="74" id="74"><label id="l74" for="74">Converting units: Time</label></li><script>label.push(74)</script><li id="list45" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="45" id="45"><label id="l45" for="45">Metric units: Converting lengths</label></li><script>label.push(45)</script><li id="list57" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="57" id="57"><label id="l57" for="57">Metric units: Converting mixed units</label></li><script>label.push(57)</script><li id="list56" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="56" id="56"><label id="l56" for="56">Metric units: Converting volume</label></li><script>label.push(56)</script><li id="list55" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="55" id="55"><label id="l55" for="55">Metric units: Converting weights</label></li><script>label.push(55)</script><li id="list24" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="24" id="24"><label id="l24" for="24">Money: Adding coins</label></li><script>label.push(24)</script><li id="list25" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="25" id="25"><label id="l25" for="25">Money: Counting coins</label></li><script>label.push(25)</script><li id="list62" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="62" id="62"><label id="l62" for="62">Polygons: Sides</label></li><script>label.push(62)</script><li id="list139" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="139" id="139"><label id="l139" for="139">Pythagoras: Distance between two points on a line</label></li><script>label.push(139)</script><li id="list148" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="148" id="148"><label id="l148" for="148">Pythagoras: Finding a short side in a right-angled triangle</label></li><script>label.push(148)</script><li id="list150" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="150" id="150"><label id="l150" for="150">Pythagoras: Finding the area of a right-angled triangle</label></li><script>label.push(150)</script><li id="list147" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="147" id="147"><label id="l147" for="147">Pythagoras: Finding the hypotenuse in a right-angled triangle</label></li><script>label.push(147)</script><li id="list149" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="149" id="149"><label id="l149" for="149">Pythagoras: Finding the perimeter of a right-angled triangle</label></li><script>label.push(149)</script><li id="list26" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="26" id="26"><label id="l26" for="26">Speed, distance, time</label></li><script>label.push(26)</script><li id="list151" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="151" id="151"><label id="l151" for="151">Trigonometry: Finding a missing angle in a right-angled triangle</label></li><script>label.push(151)</script><li id="list152" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="152" id="152"><label id="l152" for="152">Trigonometry: Finding a missing length in a right-angled triangle</label></li><script>label.push(152)</script><li id="list153" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="153" id="153"><label id="l153" for="153">Trigonometry: Finding the area of a right-angled triangle</label></li><script>label.push(153)</script><li id="list154" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="154" id="154"><label id="l154" for="154">Trigonometry: Finding the perimeter of a right-angled triangle</label></li><script>label.push(154)</script></ul></div><div class="topic"><h2>Ratio, proportion and rates of change</h2><ul><li id="list13" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="13" id="13"><label id="l13" for="13">FDP: Converting mixed</label></li><script>label.push(13)</script><li id="list67" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="67" id="67"><label id="l67" for="67">FDP: Of one amount to another</label></li><script>label.push(67)</script><li id="list96" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="96" id="96"><label id="l96" for="96">Percentages: Change</label></li><script>label.push(96)</script><li id="list49" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="49" id="49"><label id="l49" for="49">Percentages: Increase and decrease</label></li><script>label.push(49)</script><li id="list95" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="95" id="95"><label id="l95" for="95">Percentages: Multipliers</label></li><script>label.push(95)</script><li id="list8" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="8" id="8"><label id="l8" for="8">Percentages: Of amounts</label></li><script>label.push(8)</script><li id="list97" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="97" id="97"><label id="l97" for="97">Percentages: Repeated change</label></li><script>label.push(97)</script><li id="list50" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="50" id="50"><label id="l50" for="50">Percentages: Reverse</label></li><script>label.push(50)</script><li id="list53" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="53" id="53"><label id="l53" for="53">Proportion: Unitary method</label></li><script>label.push(53)</script><li id="list117" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="117" id="117"><label id="l117" for="117">Ratio: Changing</label></li><script>label.push(117)</script><li id="list93" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="93" id="93"><label id="l93" for="93">Ratio: Combining two ratios into one</label></li><script>label.push(93)</script><li id="list52" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="52" id="52"><label id="l52" for="52">Ratio: Find a share given another</label></li><script>label.push(52)</script><li id="list94" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="94" id="94"><label id="l94" for="94">Ratio: Find a share given the difference</label></li><script>label.push(94)</script><li id="list92" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="92" id="92"><label id="l92" for="92">Ratio: Mixed</label></li><script>label.push(92)</script><li id="list12" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="12" id="12"><label id="l12" for="12">Ratio: Sharing a given total</label></li><script>label.push(12)</script><li id="list19" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="19" id="19"><label id="l19" for="19">Ratio: Simplifying</label></li><script>label.push(19)</script><li id="list124" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="124" id="124"><label id="l124" for="124">Ratio: Writing as a fraction</label></li><script>label.push(124)</script><li id="list123" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="123" id="123"><label id="l123" for="123">Ratio: Writing in the form 1:n or n:1</label></li><script>label.push(123)</script></ul></div><div class="topic"><h2>Probability</h2><ul><li id="list63" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="63" id="63"><label id="l63" for="63">Probability: Expected frequency</label></li><script>label.push(63)</script><li id="list58" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="58" id="58"><label id="l58" for="58">Probability: Simple events</label></li><script>label.push(58)</script></ul></div><div class="topic"><h2>Statistics</h2><ul><li id="list37" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="37" id="37"><label id="l37" for="37">Statistics: Averages and range</label></li><script>label.push(37)</script><li id="list33" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="33" id="33"><label id="l33" for="33">Statistics: Mean</label></li><script>label.push(33)</script><li id="list34" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="34" id="34"><label id="l34" for="34">Statistics: Median</label></li><script>label.push(34)</script><li id="list36" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="36" id="36"><label id="l36" for="36">Statistics: Mode</label></li><script>label.push(36)</script><li id="list35" class="item"><input onclick="topicToUrl()" type="checkbox" name="topics[]" value="35" id="35"><label id="l35" for="35">Statistics: Range</label></li><script>label.push(35)</script></ul></div>            </div>
+            <div class="test border" id="test"></div>
+        </section>
+    <script>
+        var question = new Array();
+        var totalQuestions;
+        var topics = [];
+        var labels = [];
+
+
+        function topicToUrl() {
+            var topicIds = [];
+            var checkboxes = document.getElementsByName('topics[]');
+            for (var i = 0, n = checkboxes.length; i < n; i++) {
+                if (checkboxes[i].checked) {
+                    topicIds.push(checkboxes[i].value);
+                }
+            }
+            topicCount.innerHTML = topicIds.length;
+            window.history.replaceState(null, null, "?id=" + topicIds + "&min=" + minSelect.value + "&max=" + maxSelect.value + "&total=" + totalQuestionsSelect.value + "&font=" + fontSize.value + "&work=" + workSize.value + "&col=" + columnSelect.value);
+        }
+
+        function setUp() {
+            const queryString = window.location.search;
+            const urlParams = new URLSearchParams(queryString);
+            var topicIds = JSON.parse("[" + urlParams.get('id') + "]");
+            for (var i = 0; i < topicIds.length; i++) {
+                document.getElementById(topicIds[i]).checked = true;
+            }
+            if (topicIds.length > 0) {
+                document.getElementById('minSelect').value = urlParams.get('min');
+                document.getElementById('maxSelect').value = urlParams.get('max');
+                document.getElementById('totalQuestionsSelect').value = urlParams.get('total');
+                document.getElementById('fontSize').value = urlParams.get('font');
+                document.getElementById('workSize').value = urlParams.get('work');
+                document.getElementById('columnSelect').value = urlParams.get('col');
+                if (minSelect.value === "") {
+                    minSelect.value = 0;
+                }
+                if (maxSelect.value === "") {
+                    maxSelect.value = 10;
+                }
+                if (totalQuestionsSelect.value === "") {
+                    totalQuestionsSelect.value = 16;
+                }
+                if (fontSize.value === "") {
+                    fontSize.value = 18;
+                }
+                if (workSize.value === "") {
+                    workSize.value = 6;
+                }
+                if (columnSelect.value === "") {
+                    columnSelect.value = 4;
+                }
+                createTest();
+            }
+        }
+
+        function openResource(type, id) {
+            switch (type) {
+                case 1:
+                    localStorage.setItem("q", question[id].question);
+                    window.open("/cam", "_blank");
+                    break;
+                case 2:
+                    window.open("/epp?id=" + topicSelect.value, "_blank");
+                    break;
+            }
+        }
+        function createTest() {
+            question = [];
+            topics = [];
+            totalQuestions = totalQuestionsSelect.value;
+            var checkboxes = document.getElementsByName('topics[]');
+            for (var i = 0, n = checkboxes.length; i < n; i++) {
+                if (checkboxes[i].checked) {
+                    topics.push(checkboxes[i].value);
+                }
+            }
+            if (topics.length !== 0) {
+                createQuestions();
+                showQuestions();
+                document.getElementById("menu").style.display = "none";
+                document.getElementById("test").style.display = "block";
+                menuButtons.style.display = "none";
+                testButtons.style.display = "block";
+            } else {
+                alert("Choose your topics or click 'Random Topics' to begin.");
+            }
+        }
+
+            function randomTopics() {
+    const checkboxes = document.getElementsByName('topics[]');
+    const total = checkboxes.length;
+
+
+    const count = Math.floor(Math.random() * 20) + 1;
+
+
+    for (let cb of checkboxes) {
+        cb.checked = false;
+    }
+
+    const chosen = new Set();
+    while (chosen.size < count) {
+        const index = Math.floor(Math.random() * total);
+        chosen.add(index);
+    }
+
+    for (let index of chosen) {
+        checkboxes[index].checked = true;
+    }
+
+    topicToUrl();
+}
+
+        function showQuestions() {
+            var columns = parseInt(columnSelect.value);
+            data = "<div class='testWrapper'>";
+            data += "<table>";
+            if (headerSelect.checked) {
+                data += "<tr>";
+                data += "<th style='text-align: left; border-right: none' colspan='2' contenteditable='true'>Name:</th>";
+                data += "<th style='border-left: none; border-right: none' colspan='" + (columns * 2 - 4) + "' contenteditable='true'>Test name...</th>";
+                data += "<th style='text-align: center; border-left: none' colspan='2' contenteditable='true'>Date:</th>";
+                data += "</tr>";
+            }
+            for (var i = 0; i < totalQuestions; i++) {
+                if (i % columns === 0) {
+                    data += "<tr>";
+                }
+                data += "<th style='font-size:" + parseInt(fontSize.value) + "px;' title='Click to replace this question. Shift-click to launch camera tool.' onmouseover='this.innerHTML=\" \"' onmouseout='this.innerHTML=\"" + (i + 1) + "\"' onclick='refreshQuestion(" + i + ")' class='questionNumber'>" + (i + 1) + "</th>";
+                data += "<td class='question' style='font-size:" + parseInt(fontSize.value) + "px; width:" + (100 - columns) / columns + "%'>";
+                data += "<div id='q" + i + "' class='testQuestion'>" + question[i].question + "</div>";
+                data += "<div class='working' style='height: " + parseInt(workSize.value) + "em'></div>";
+                data += "</div></td>";
+                if (i % columns === (columns - 1)) {
+                    data += "</tr>";
+                }
+            }
+            data += "</table></div>";
+            data += "<div id='answerKey' style='page-break-before: always; display: none' class='testWrapper'><h3>Answer Key</h3>";
+
+            data += "<table>";
+            for (var i = 0; i < totalQuestions; i++) {
+                if (i % columns === 0) {
+                    data += "<tr>";
+                }
+                data += "<th style='font-size:" + parseInt(fontSize.value) + "px;' class='questionNumber'>" + (i + 1) + "</th>";
+                data += "<td class='question' style='font-size:" + parseInt(fontSize.value) + "px; width:" + (100 - columns) / columns + "%'>";
+                data += "<div id='a" + i + "' class='testAnswer'>" + question[i].answer + "</div>";
+                data += "</div></td>";
+                if (i % columns === columns - 1) {
+                    data += "</tr>";
+                }
+            }
+            data += "</table>";
+
+            data += "</div>";
+            test.innerHTML = data;
+            MathJax.typesetPromise();
+        }
+        function refreshQuestion(i) {
+            if (event.shiftKey) {
+                openResource(1, i);
+            } else {
+                var minLevel = minSelect.value / 10;
+                var maxLevel = maxSelect.value / 10;
+                var level = minLevel;
+                var step = (maxLevel - minLevel) / (totalQuestions - 1);
+                for (var j = 0; j < i; j++) {
+                    level += step;
+                }
+                if (level < minLevel) {
+                    level = minLevel;
+                }
+                if (level > maxLevel) {
+                    level = maxLevel;
+                }
+                getQuestion(topics[i % topics.length] + "", level);
+                question[i] = question[question.length - 1];
+                question.pop();
+                var attempts = 0;
+                do {
+                    var repeat = false;
+                    for (var j = 0; j < totalQuestions; j++) {
+                        if (i !== j && question[i].answer === question[j].answer) {
+                            repeat = true;
+                        }
+                    }
+                    if (repeat) {
+                        getQuestion(topics[i % topics.length] + "", level);
+                        question[i] = question[question.length - 1];
+                        question.pop();
+                        if (attempts % 30 === 0) {
+                            level += 0.1;
+                        }
+                    }
+                } while (repeat === true && attempts < 100);
+                document.getElementById('q' + i).innerHTML = question[i].question;
+                document.getElementById('a' + i).innerHTML = question[i].answer;
+                MathJax.typesetPromise();
+            }
+        }
+        function createQuestions() {
+            var minLevel = minSelect.value / 10;
+            var maxLevel = maxSelect.value / 10;
+            var level = minLevel;
+            var step = (maxLevel - minLevel) / (totalQuestions - 1);
+            question = new Array();
+            var count = 0;
+            for (var i = 0; i < totalQuestions; i++) {
+                if (level < minLevel) {
+                    level = minLevel;
+                }
+                if (level > maxLevel) {
+                    level = maxLevel;
+                }
+                getQuestion(topics[i % topics.length] + "", level);
+                var attempts = 0;
+                do {
+                    var repeat = false;
+                    for (var j = 0; j < i; j++) {
+                        if (question[i].answer === question[j].answer) {
+                            repeat = true;
+                        }
+                    }
+                    if (repeat) {
+                        getQuestion(topics[i % topics.length] + "", level);
+                        question[i] = question[question.length - 1];
+                        question.pop();
+                        attempts++;
+                        if (attempts % 30 === 0) {
+                            level += 0.1;
+                        }
+                    }
+                } while (repeat === true && attempts < 100);
+                level += step;
+                count++;
+            }
+        }
+        function showMenu() {
+            document.getElementById("menu").style.display = "block";
+            document.getElementById("test").style.display = "none";
+            menuButtons.style.display = "block";
+            testButtons.style.display = "none";
+        }
+        function checkBoxes(state, random) {
+            var checkboxes = new Array();
+            checkboxes = document.getElementsByName('topics[]');
+            for (var i = 0; i < checkboxes.length; i++) {
+                if (!random) {
+                    checkboxes[i].checked = state;
+                } else {
+                    if (Math.random() < 0.1) {
+                        checkboxes[i].checked = true;
+                    } else {
+                        checkboxes[i].checked = false;
+                    }
+                }
+            }
+            topicToUrl();
+        }
+
+        function showAnswers() {
+    const key = document.getElementById('answerKey');
+    if (!key) return;
+    key.style.display = 'block';
+
+    // Re-render MathJax if needed
+    if (window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise();
+    }
+}
+
+        function filter(keyword) {
+            for (var i = 0; i < label.length; i++) {
+                var txt = document.getElementById('l' + label[i]).innerHTML;
+                var include = txt.toLowerCase().search(keyword.toLowerCase());
+                if (include > -1) {
+                    document.getElementById('list' + label[i]).style.display = 'list-item';
+                } else {
+                    document.getElementById('list' + label[i]).style.display = 'none';
+                }
+            }
+        }
+        setUp();
+    </script>
+</body></html>

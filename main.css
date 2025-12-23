@@ -1,0 +1,334 @@
+:root {
+    --bg: #fafafa;
+    --text: #222;
+    --accent: #444;
+    --accent-light: #666;
+    --radius: 0.35em;
+    --transition: 0.2s ease;
+    --font: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+/* GLOBAL */
+body {
+    margin: 0;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+}
+
+h1, h2 {
+    font-weight: 500;
+    margin: 0.4em 0;
+}
+
+/* NAVIGATION */
+div.nav ul {
+    margin: 0;
+    padding: 0;
+}
+
+div.nav li {
+    float: left;
+    list-style: none;
+    text-align: center;
+    width: calc(94% / 8);
+    font-size: 0.9em;
+}
+
+div.nav a {
+    display: block;
+    padding: 0.4em 0;
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--text);
+    transition: background var(--transition);
+}
+
+div.nav a:hover {
+    background: #e5e5e5;
+}
+
+/* ICONS */
+img.icon, input.icon {
+    height: 100%;
+    cursor: pointer;
+    border-radius: 0.25em;
+    border: 1px solid var(--accent);
+    background: #fff;
+    transition: border var(--transition), background var(--transition);
+}
+
+img.icon:hover, input.icon:hover {
+    border-color: var(--accent-light);
+}
+
+/* SEARCH */
+div.search {
+    background: #fff;
+    border: 1px solid var(--accent);
+    padding: 0.2em;
+    transition: border var(--transition);
+}
+
+div.search:hover {
+    border-color: var(--accent-light);
+}
+
+div.search input {
+    border: none;
+    background: transparent;
+    font-size: 1em;
+    color: var(--text);
+}
+
+div.search input:focus {
+    outline: none;
+}
+
+/* TABLES */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1em 0;
+}
+
+th, td {
+    padding: 0.4em;
+    border: 1px solid #ccc;
+}
+
+/* INPUTS + BUTTONS */
+input, button, select {
+    background: #fff;
+    color: var(--text);
+    border: 1px solid #ccc;
+    border-radius: var(--radius);
+    padding: 0.35em 0.5em;
+    font-size: 1em;
+    transition: background var(--transition), border var(--transition);
+}
+
+/* Make checkboxes clearly visible */
+input[type="checkbox"] {
+    width: 1.1em;
+    height: 1.1em;
+    accent-color: var(--accent);
+}
+
+input:hover, button:hover, select:hover {
+    border-color: var(--accent);
+    background: #f0f0f0;
+}
+
+/* BOXES */
+.border, .box {
+    border: 1px solid #ccc;
+    border-radius: var(--radius);
+    padding: 0.6em;
+    margin: 0.6em 0;
+    background: #fff;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 0.5em;
+    color: var(--text);
+}
+
+footer a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+    div.leftMenu, div.rightMenu {
+        width: 50%;
+        text-align: center;
+        margin-top: 1em;
+    }
+
+    div.middleMenu {
+        width: 100%;
+    }
+
+    div.homeIcon,
+    div.search {
+        display: none;
+    }
+}
+
+section.controls {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 0.6em;
+}
+
+/* TOP CONTROLS BAR — TWO SECTIONS */
+section.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3em;                 /* space between left + right groups */
+    padding: 1em 0;
+    text-align: center;
+    background: #f0f0f0;      /* minimal light background */
+    border-bottom: 1px solid #ddd;
+}
+
+/* LEFT + RIGHT GROUPS */
+.controls-left,
+.controls-right {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8em;               /* spacing between items */
+}
+
+/* Make labels + inputs clean */
+section.controls label,
+section.controls input,
+section.controls select,
+section.controls button {
+    margin: 0;
+    padding: 0.35em 0.5em;
+    font-size: 1em;
+}
+
+/* Buttons minimal */
+section.controls button {
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 0.35em;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+section.controls button:hover {
+    background: #e5e5e5;
+    border-color: #999;
+}
+
+/* Checkbox visibility */
+section.controls input[type="checkbox"] {
+    width: 1.1em;
+    height: 1.1em;
+    accent-color: #444;
+}
+
+
+            #controls {
+background: linear-gradient(135deg, #f3faf6 0%, #90eeba 100%);
+
+                padding: 1em;
+                margin-bottom: 1em;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+                display: flex;
+                flex-direction: column;
+                gap: 1em;
+            }
+
+            table {
+                width: 98%;
+                margin: auto;
+                box-sizing: border-box;
+            }
+            .questionNumber {
+                cursor: pointer;
+                width: 1%;
+                border-right: none;
+            }
+            td.question {
+                border-left: none;
+            }
+            .testQuestion {
+                margin: 0.2em;
+            }
+            .testQuestion div {
+                margin-bottom: 0.4em;
+            }
+            th {
+                vertical-align:top;
+                background: #ddd;
+                padding: 0.5em;
+            }
+            div.menu {
+                background-color: #fff;
+            }
+            div.menu li {
+                list-style: none;
+            }
+            div.topic {
+                overflow: auto;
+            }
+            .item {
+                float: left;
+                width: calc(100% / 3);
+                text-align: left;
+            }
+            label {
+                cursor: pointer;
+            }
+            div.test {
+                background-color: #fff;
+                border: none;
+            }
+            div.testWrapper {
+                overflow: auto;
+            }
+            div.pair {
+                color: #900;
+            }
+            div.answer {
+                border: 2px solid #515;
+                margin: 0.1%;
+                box-sizing: border-box;
+                width: calc(99.2% / 4);
+                float: left;
+                min-height: 3.4em;
+            }
+            #test {
+                display: none;
+            }
+            #testButtons {
+                display: none;
+            }
+            #minSelect, #maxSelect, #columnSelect, #totalQuestionsSelect, #fontSize, #workSize {
+                width: 2.5em;
+                text-align: center;
+            }
+            .filter {
+                font-size: 1.2em;
+                margin: 0.5em;
+            }
+            .filter input {
+                font-size: 1em;
+                width: 8em;
+            }
+            .topic h2 {
+                text-align: left;
+                margin-left: 1.5em;
+                margin-top: 0.5em;
+                padding: 0;
+                font-size: 1.2em;
+            }
+            .topic ul {
+                margin-top: 0;
+            }
+            @media print {
+                table, tr, td, th {
+                    page-break-inside: avoid;
+                }
+            }
+            body {
+                background-color: #eee;
+            }
